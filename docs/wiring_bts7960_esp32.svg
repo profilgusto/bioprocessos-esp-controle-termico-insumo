@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 560" width="920" height="560">
+  <defs>
+    <style>
+      text { font-family: Arial, sans-serif; }
+      .mono { font-family: 'Courier New', monospace; font-size: 11px; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="920" height="560" fill="#f0f3f7"/>
+
+  <!-- ── Title ── -->
+  <text x="460" y="36" text-anchor="middle" font-size="16" font-weight="bold" fill="#1a252f">BTS7960 (IBT-2)  ↔  ESP32 DevKit V1 — Wiring Diagram</text>
+  <text x="460" y="55" text-anchor="middle" font-size="11" fill="#7f8c8d">Peltier TEC control · 12 V power isolated from ESP32 · BTS7960 VCC = 5 V (VIN pin)</text>
+
+  <!-- ════════════════════════════════════════
+       ESP32 BOX
+       ════════════════════════════════════════ -->
+  <rect x="35" y="78" width="200" height="348" rx="8" fill="#d6eaf8" stroke="#5dade2" stroke-width="1.5"/>
+  <!-- header rounded top, fill square at bottom -->
+  <rect x="35" y="78" width="200" height="28" rx="8" fill="#2e86c1"/>
+  <rect x="35" y="94" width="200" height="12" fill="#2e86c1"/>
+  <text x="135" y="97" text-anchor="middle" font-size="13" font-weight="bold" fill="white">ESP32 DevKit V1</text>
+
+  <!-- ESP32 pins (connector dots at x=235) -->
+  <!-- VIN 5V -->
+  <text x="224" y="157" text-anchor="end" class="mono" fill="#c0392b">VIN (5V)</text>
+  <circle cx="235" cy="153" r="5" fill="#c0392b"/>
+
+  <!-- GND -->
+  <text x="224" y="202" text-anchor="end" class="mono" fill="#1a252f">GND</text>
+  <circle cx="235" cy="198" r="5" fill="#1a252f"/>
+
+  <!-- GPIO14 -->
+  <text x="224" y="252" text-anchor="end" class="mono" fill="#148f77">GPIO 14</text>
+  <circle cx="235" cy="248" r="5" fill="#148f77"/>
+
+  <!-- GPIO25 -->
+  <text x="224" y="302" text-anchor="end" class="mono" fill="#2471a3">GPIO 25</text>
+  <circle cx="235" cy="298" r="5" fill="#2471a3"/>
+
+  <!-- GPIO26 -->
+  <text x="224" y="347" text-anchor="end" class="mono" fill="#7d3c98">GPIO 26</text>
+  <circle cx="235" cy="343" r="5" fill="#7d3c98"/>
+
+  <!-- GPIO27 -->
+  <text x="224" y="392" text-anchor="end" class="mono" fill="#1e8449">GPIO 27</text>
+  <circle cx="235" cy="388" r="5" fill="#1e8449"/>
+
+  <!-- ════════════════════════════════════════
+       BTS7960 BOX
+       ════════════════════════════════════════ -->
+  <rect x="358" y="98" width="224" height="330" rx="8" fill="#d5f5e3" stroke="#27ae60" stroke-width="1.5"/>
+  <rect x="358" y="98" width="224" height="28" rx="8" fill="#1e8449"/>
+  <rect x="358" y="114" width="224" height="12" fill="#1e8449"/>
+  <text x="470" y="117" text-anchor="middle" font-size="13" font-weight="bold" fill="white">BTS7960 (IBT-2)</text>
+
+  <!-- Column headers -->
+  <text x="390" y="141" font-size="9" fill="#515a5a">← logic input</text>
+  <text x="550" y="141" text-anchor="end" font-size="9" fill="#515a5a">power output →</text>
+
+  <!-- Thin vertical divider in center -->
+  <line x1="470" y1="146" x2="470" y2="418" stroke="#82b366" stroke-width="0.8" stroke-dasharray="3,4"/>
+
+  <!-- BTS7960 LEFT INPUT PINS (x=358) -->
+  <circle cx="358" cy="153" r="5" fill="#c0392b"/>
+  <text x="371" y="157" class="mono" fill="#c0392b">VCC</text>
+
+  <circle cx="358" cy="198" r="5" fill="#1a252f"/>
+  <text x="371" y="202" class="mono" fill="#1a252f">GND</text>
+
+  <circle cx="358" cy="248" r="5" fill="#148f77"/>
+  <text x="371" y="252" class="mono" fill="#148f77">L_EN</text>
+
+  <circle cx="358" cy="298" r="5" fill="#2471a3"/>
+  <text x="371" y="302" class="mono" fill="#2471a3">RPWM</text>
+
+  <circle cx="358" cy="343" r="5" fill="#7d3c98"/>
+  <text x="371" y="347" class="mono" fill="#7d3c98">LPWM</text>
+
+  <circle cx="358" cy="388" r="5" fill="#1e8449"/>
+  <text x="371" y="392" class="mono" fill="#1e8449">R_EN</text>
+
+  <!-- BTS7960 RIGHT POWER/OUTPUT PINS (x=582) -->
+  <text x="568" y="173" text-anchor="end" class="mono" fill="#d35400">B+</text>
+  <circle cx="582" cy="169" r="5" fill="#d35400"/>
+
+  <text x="568" y="218" text-anchor="end" class="mono" fill="#5d6d7e">B−</text>
+  <circle cx="582" cy="214" r="5" fill="#5d6d7e"/>
+
+  <text x="568" y="338" text-anchor="end" class="mono" fill="#c0392b">M+</text>
+  <circle cx="582" cy="334" r="5" fill="#c0392b"/>
+
+  <text x="568" y="383" text-anchor="end" class="mono" fill="#5d6d7e">M−</text>
+  <circle cx="582" cy="379" r="5" fill="#5d6d7e"/>
+
+  <!-- Separator inside BTS7960 right side between B− and M+ -->
+  <line x1="475" y1="266" x2="572" y2="266" stroke="#82b366" stroke-width="0.8" stroke-dasharray="3,4"/>
+  <text x="523" y="262" text-anchor="middle" font-size="8.5" fill="#7f8c8d">power in / out</text>
+
+  <!-- ════════════════════════════════════════
+       12V SOURCE BOX
+       ════════════════════════════════════════ -->
+  <rect x="648" y="135" width="232" height="105" rx="8" fill="#fef9e7" stroke="#f39c12" stroke-width="1.5"/>
+  <rect x="648" y="135" width="232" height="26" rx="8" fill="#d68910"/>
+  <rect x="648" y="149" width="232" height="12" fill="#d68910"/>
+  <text x="764" y="153" text-anchor="middle" font-size="12" font-weight="bold" fill="white">12V Power Supply</text>
+
+  <circle cx="648" cy="169" r="5" fill="#d35400"/>
+  <text x="660" y="173" class="mono" fill="#d35400">+ 12V</text>
+
+  <circle cx="648" cy="214" r="5" fill="#5d6d7e"/>
+  <text x="660" y="218" class="mono" fill="#5d6d7e">−  GND</text>
+
+  <!-- ════════════════════════════════════════
+       PELTIER TEC BOX
+       ════════════════════════════════════════ -->
+  <rect x="648" y="295" width="232" height="120" rx="8" fill="#fdedec" stroke="#e74c3c" stroke-width="1.5"/>
+  <rect x="648" y="295" width="232" height="26" rx="8" fill="#c0392b"/>
+  <rect x="648" y="309" width="232" height="12" fill="#c0392b"/>
+  <text x="764" y="313" text-anchor="middle" font-size="12" font-weight="bold" fill="white">Peltier TEC</text>
+  <text x="764" y="333" text-anchor="middle" font-size="9.5" fill="#7f8c8d">polarity sets heat / cool direction</text>
+
+  <circle cx="648" cy="345" r="5" fill="#c0392b"/>
+  <text x="660" y="349" class="mono" fill="#c0392b">+ wire</text>
+
+  <circle cx="648" cy="385" r="5" fill="#5d6d7e"/>
+  <text x="660" y="389" class="mono" fill="#5d6d7e">−  wire</text>
+
+  <!-- ════════════════════════════════════════
+       WIRES  ESP32 → BTS7960
+       ════════════════════════════════════════ -->
+  <!-- VIN → VCC (red) -->
+  <line x1="235" y1="153" x2="358" y2="153" stroke="#c0392b" stroke-width="2.5"/>
+  <!-- GND → GND (dark) -->
+  <line x1="235" y1="198" x2="358" y2="198" stroke="#1a252f" stroke-width="2.5"/>
+  <!-- GPIO14 → L_EN (teal) -->
+  <line x1="235" y1="248" x2="358" y2="248" stroke="#148f77" stroke-width="2.5"/>
+  <!-- GPIO25 → RPWM (blue) -->
+  <line x1="235" y1="298" x2="358" y2="298" stroke="#2471a3" stroke-width="2.5"/>
+  <!-- GPIO26 → LPWM (purple) -->
+  <line x1="235" y1="343" x2="358" y2="343" stroke="#7d3c98" stroke-width="2.5"/>
+  <!-- GPIO27 → R_EN (green) -->
+  <line x1="235" y1="388" x2="358" y2="388" stroke="#1e8449" stroke-width="2.5"/>
+
+  <!-- ════════════════════════════════════════
+       WIRES  BTS7960 → 12V SOURCE
+       ════════════════════════════════════════ -->
+  <!-- B+ → +12V (orange) -->
+  <line x1="582" y1="169" x2="648" y2="169" stroke="#d35400" stroke-width="2.5"/>
+  <!-- B− → −GND (gray) -->
+  <line x1="582" y1="214" x2="648" y2="214" stroke="#5d6d7e" stroke-width="2.5"/>
+
+  <!-- ════════════════════════════════════════
+       WIRES  BTS7960 → PELTIER
+       ════════════════════════════════════════ -->
+  <!-- M+ → Peltier+ (red) -->
+  <line x1="582" y1="334" x2="648" y2="345" stroke="#c0392b" stroke-width="2.5"/>
+  <!-- M− → Peltier− (gray) -->
+  <line x1="582" y1="379" x2="648" y2="385" stroke="#5d6d7e" stroke-width="2.5"/>
+
+  <!-- ════════════════════════════════════════
+       COMMON GND BUS  (dashed)
+       Branch from GND wire at x=280 (gap between ESP32 and BTS7960)
+       Branch from B− wire at x=636 (gap between BTS7960 and right boxes)
+       ════════════════════════════════════════ -->
+  <!-- Junction dot on ESP32→BTS7960 GND wire -->
+  <circle cx="280" cy="198" r="4.5" fill="#1a252f"/>
+  <!-- Vertical branch down -->
+  <line x1="280" y1="198" x2="280" y2="450" stroke="#1a252f" stroke-width="1.5" stroke-dasharray="5,3"/>
+
+  <!-- Junction dot on BTS7960 B−→12V GND wire -->
+  <circle cx="636" cy="214" r="4.5" fill="#5d6d7e"/>
+  <!-- Vertical branch down -->
+  <line x1="636" y1="214" x2="636" y2="450" stroke="#5d6d7e" stroke-width="1.5" stroke-dasharray="5,3"/>
+
+  <!-- Horizontal GND bus -->
+  <line x1="280" y1="450" x2="636" y2="450" stroke="#1a252f" stroke-width="2" stroke-dasharray="6,4"/>
+
+  <!-- Label (background rect clears the dashed line behind the text) -->
+  <rect x="403" y="441" width="114" height="17" rx="3" fill="#f0f3f7"/>
+  <text x="460" y="453" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a252f">Common GND</text>
+
+  <!-- ════════════════════════════════════════
+       SIGNAL LABELS on wires (midpoint annotations)
+       ════════════════════════════════════════ -->
+  <text x="296" y="295" text-anchor="middle" font-size="9" fill="#2471a3">heat</text>
+  <text x="296" y="340" text-anchor="middle" font-size="9" fill="#7d3c98">cool</text>
+
+  <!-- ════════════════════════════════════════
+       WARNING / NOTES BOX
+       ════════════════════════════════════════ -->
+  <rect x="35" y="474" width="850" height="60" rx="6" fill="#fff3cd" stroke="#ffc107" stroke-width="1.5"/>
+  <text x="52" y="493" font-size="11" fill="#856404">!  GND do ESP32 e GND(−) da fonte 12V devem estar interligados (barramento tracejado acima).</text>
+  <text x="52" y="516" font-size="11" fill="#856404">!  O rail +12V NAO deve tocar nenhum pino do ESP32.  BTS7960 VCC = 5V (pino VIN do DevKit, max ~500 mA via USB).</text>
+</svg>
